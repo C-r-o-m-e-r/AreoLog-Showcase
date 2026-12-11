@@ -19,7 +19,7 @@ AreoLog is built around three core principles:
 ## Interface Preview
 
 <p align="center">
-  <img src="assets/screenshots/desktop-today-dark.png" alt="AreoLog Desktop — School Operations Today (Dark Mode)" width="100%" />
+  <img src="assets/screenshots/01-desktop-today-dark.png" alt="AreoLog Desktop — School Operations Today (Dark Mode)" width="100%" />
 </p>
 <p align="center">
   <em>AreoLog Desktop (Rust / Tauri v2) — School Operations Today in frameless dark mode.</em>
@@ -30,28 +30,28 @@ AreoLog is built around three core principles:
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/screenshots/desktop-schedule-light.png" alt="Flight Schedule and Bookings (Light Mode)" width="100%" /><br />
+      <img src="assets/screenshots/02-desktop-schedule-light.png" alt="Flight Schedule and Bookings (Light Mode)" width="100%" /><br />
       <sub><strong>Flight Schedule &amp; Dispatch</strong> — conflict-aware booking &amp; light mode</sub>
     </td>
     <td width="50%" align="center">
-      <img src="assets/screenshots/desktop-fleet-aircraft.png" alt="Aircraft Details — SP-AWA" width="100%" /><br />
+      <img src="assets/screenshots/03-desktop-fleet-aircraft.png" alt="Aircraft Details — SP-AWA" width="100%" /><br />
       <sub><strong>Fleet &amp; Airworthiness</strong> — Hobbs/Tach tracking, defects &amp; maintenance</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/screenshots/desktop-settings.png" alt="Unified Floating Settings" width="100%" /><br />
+      <img src="assets/screenshots/04-desktop-settings.png" alt="Unified Floating Settings" width="100%" /><br />
       <sub><strong>Unified Settings</strong> — account, Passkeys, appearance &amp; school controls</sub>
     </td>
     <td width="50%" align="center">
-      <img src="assets/screenshots/desktop-encrypted-vault.png" alt="Zero-Trust Encrypted Backup Vault" width="100%" /><br />
+      <img src="assets/screenshots/05-desktop-encrypted-vault.png" alt="Zero-Trust Encrypted Backup Vault" width="100%" /><br />
       <sub><strong>Zero-Trust Encrypted Vault</strong> — local X25519 + Argon2id + AES-256-GCM backups</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/screenshots/desktop-type-to-confirm.png" alt="Level-2 Type-to-Confirm Protection" width="84%" /><br />
+  <img src="assets/screenshots/06-desktop-type-to-confirm.png" alt="Level-2 Type-to-Confirm Protection" width="84%" /><br />
   <sub><strong>Safety Guardrails</strong> — Level-2 Type-to-Confirm protection before archiving active fleet aircraft</sub>
 </p>
 
@@ -60,15 +60,15 @@ AreoLog is built around three core principles:
 <table>
   <tr>
     <td width="33.3%" align="center">
-      <img src="assets/screenshots/portal-today-light.png" alt="Portal Today — Next Flight and Readiness" width="100%" /><br />
+      <img src="assets/screenshots/07-portal-today-light.png" alt="Portal Today — Next Flight and Readiness" width="100%" /><br />
       <sub><strong>Today</strong> — Next Flight &amp; readiness checks</sub>
     </td>
     <td width="33.3%" align="center">
-      <img src="assets/screenshots/portal-schedule-dark.png" alt="Portal Flight Schedule (Dark Mode)" width="100%" /><br />
+      <img src="assets/screenshots/08-portal-schedule-dark.png" alt="Portal Flight Schedule (Dark Mode)" width="100%" /><br />
       <sub><strong>Schedule</strong> — mobile dark mode &amp; requests</sub>
     </td>
     <td width="33.3%" align="center">
-      <img src="assets/screenshots/portal-logbook-light.png" alt="Portal Digital Logbook" width="100%" /><br />
+      <img src="assets/screenshots/09-portal-logbook-light.png" alt="Portal Digital Logbook" width="100%" /><br />
       <sub><strong>Digital Logbook</strong> — verified hours &amp; CSV export</sub>
     </td>
   </tr>
@@ -103,3 +103,4 @@ flowchart LR
     Core --> DB[("PostgreSQL 16")]
     Management -->|"X25519 + AES-256-GCM"| LocalBackup[("School Local Encrypted Vault")]
     Telemetry["Planned: Rust Telemetry<br/>(ADS-B / FLARM)"] -.-> Core
+```
