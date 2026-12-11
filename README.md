@@ -1,66 +1,105 @@
 # AreoLog
 
-**A flight school management platform in development.**
+A modern, UX-first flight operations platform for general aviation flight schools worldwide.
 
-AreoLog is a software-as-a-service (SaaS) project for general aviation, initially focused on small and medium-sized European flight schools. Its goal is to bring scheduling, school administration, training, and flight operations together in one place.
+> This is a public showcase repository presenting AreoLog's product vision, architecture direction, and engineering progress. Application source code and operational configurations are maintained in a private repository.
 
-This repository is a public showcase of the project. The application source code is maintained in a separate private repository.
+## Why AreoLog
 
-## The idea
+General aviation flight schools around the world still struggle with slow legacy software, disconnected spreadsheets, and paper flight logs. Many existing platforms also trap school records inside closed clouds.
 
-Running a flight school involves coordinating aircraft, instructors, students, schedules, and records. These activities are often spread across several tools. AreoLog aims to make day-to-day operations easier by connecting them in a single platform.
+AreoLog is built around three core principles:
 
-The project is designed around two applications:
+1. **Industry-leading UI/UX and speed** — every workflow for students, instructors, dispatchers, school owners, and aircraft owners is designed for minimal clicks and instant responsiveness.
+2. **True data ownership (Zero Lock-in)** — schools own their operational, dispatch, and accounting data. Encrypted local backups to the school's own storage are a built-in architectural pillar: customers pay for speed, convenience, and student/owner experience, never because their data is held hostage.
+3. **Purpose-built clients for each role**:
+   - **Management (Desktop & Web)** — a native Rust/Tauri v2 desktop workspace (Windows, macOS, Linux) and web app for school owners, administrators, dispatchers, and accountants overseeing fleet airworthiness, scheduling, training progress, compliance, and billing.
+   - **Portal (Mobile PWA)** — an installable, app-first mobile and tablet experience (iOS & Android) for students, pilots, instructors, and individual aircraft owners on the flight line.
 
-- **Management** for school owners, administrators, and operational staff.
-- **Portal** for students, instructors, pilots, and aircraft owners.
+## Interface Preview
 
-One user account can belong to multiple organizations. Each organization needs appropriate access controls for its own data; that security work remains an active development priority.
+<p align="center">
+  <img src="assets/screenshots/desktop-today-dark.png" alt="AreoLog Desktop — School Operations Today (Dark Mode)" width="100%" />
+</p>
+<p align="center">
+  <em>AreoLog Desktop (Rust / Tauri v2) — School Operations Today in frameless dark mode.</em>
+</p>
 
-## Current progress
+### Management Console (Desktop)
 
-AreoLog is in an early development stage. The foundation and the initial identity and organization functionality have been implemented and verified locally.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/desktop-schedule-light.png" alt="Flight Schedule and Bookings (Light Mode)" width="100%" /><br />
+      <sub><strong>Flight Schedule &amp; Dispatch</strong> — conflict-aware booking &amp; light mode</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/desktop-fleet-aircraft.png" alt="Aircraft Details — SP-AWA" width="100%" /><br />
+      <sub><strong>Fleet &amp; Airworthiness</strong> — Hobbs/Tach tracking, defects &amp; maintenance</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/desktop-settings.png" alt="Unified Floating Settings" width="100%" /><br />
+      <sub><strong>Unified Settings</strong> — account, Passkeys, appearance &amp; school controls</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/desktop-encrypted-vault.png" alt="Zero-Trust Encrypted Backup Vault" width="100%" /><br />
+      <sub><strong>Zero-Trust Encrypted Vault</strong> — local X25519 + Argon2id + AES-256-GCM backups</sub>
+    </td>
+  </tr>
+</table>
 
-**Implemented so far:**
+<p align="center">
+  <img src="assets/screenshots/desktop-type-to-confirm.png" alt="Level-2 Type-to-Confirm Protection" width="84%" /><br />
+  <sub><strong>Safety Guardrails</strong> — Level-2 Type-to-Confirm protection before archiving active fleet aircraft</sub>
+</p>
 
-- Account registration, email confirmation, sign-in and sign-out, password recovery, and password changes.
-- Organization creation, an initial owner membership, organization selection, and invitations.
-- PostgreSQL persistence with Entity Framework Core migrations.
-- Authentication for Management and Portal using OpenID Connect and Authorization Code with PKCE.
-- Automated tests for account and organization workflows, database integration, and existing security restrictions.
+### Flight Portal (Mobile PWA)
 
-Management and Portal currently provide early interfaces and authentication flows; they are not yet complete school management applications. Aircraft persistence exists, but aircraft API operations are disabled until tenant-aware authorization is in place. The platform is not production-ready.
+<table>
+  <tr>
+    <td width="33.3%" align="center">
+      <img src="assets/screenshots/portal-today-light.png" alt="Portal Today — Next Flight and Readiness" width="100%" /><br />
+      <sub><strong>Today</strong> — Next Flight &amp; readiness checks</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="assets/screenshots/portal-schedule-dark.png" alt="Portal Flight Schedule (Dark Mode)" width="100%" /><br />
+      <sub><strong>Schedule</strong> — mobile dark mode &amp; requests</sub>
+    </td>
+    <td width="33.3%" align="center">
+      <img src="assets/screenshots/portal-logbook-light.png" alt="Portal Digital Logbook" width="100%" /><br />
+      <sub><strong>Digital Logbook</strong> — verified hours &amp; CSV export</sub>
+    </td>
+  </tr>
+</table>
 
-## Technology
+## Implemented Capabilities
 
-- **Language and platform:** C# and .NET 10
-- **Backend:** ASP.NET Core Web API, ASP.NET Core Identity, and OpenIddict
-- **Management:** Blazor Web App
-- **Portal:** Blazor WebAssembly, with a progressive web app (PWA) foundation
-- **Database:** PostgreSQL, Entity Framework Core, and Npgsql
-- **Testing:** xUnit and integration tests
+- **Native Desktop Client & Unified Settings:** Frameless Rust / Tauri v2 desktop app (Linux, Windows, macOS) with a single floating settings workspace, synchronized light/dark themes, automatic OS locale detection across 26 European languages, and `Cmd+K` quick navigation.
+- **Zero-Trust Encrypted Local Backups:** Pure-Rust backup vault (`X25519 + Argon2id + HKDF-SHA256 + AES-256-GCM`) that encrypts school snapshots in memory before touching disk (`vault.areobak`) using the school public key, with offline restoration via an 18-word recovery phrase and SHA-256 verification.
+- **Identity, Passkeys & Role Boundaries:** Two-step email-first sign-in, WebAuthn Passkeys (Touch ID, Face ID, and platform authenticators), multi-organization membership, and strict isolation between office management, platform operations, and flight-line portal access.
+- **Fleet & Airworthiness:** Aircraft register, Hobbs/Tach hour tracking, serviceability statuses, defect reporting, maintenance tracking, scoped visibility for individual aircraft owners, and two-level Type-to-Confirm safety guardrails on destructive actions.
+- **Scheduling & Dispatch:** Day/week slot planning, availability blocks, conflict prevention, flight dispatch, check-out, and completion workflows with operational readiness checks across aircraft, instructors, and students.
+- **Training & Digital Logbook:** Structured training programs, lesson and flight-hour recording, instructor sign-off, student progress tracking, and a personal digital logbook with CSV export.
+- **School Billing, Compliance & Reports:** Participant account balances, rate cards, invoicing workflows, pilot medical/license expiration alerts, audit logs, and operational reporting.
+- **App-First Cross-Platform PWA:** Installable Progressive Web App with device-aware installation guidance across iOS, iPadOS, Android phones, and Android tablets.
 
-The application follows a modular-monolith direction: the backend is maintained as one application while its responsibilities are organized into separate areas. Shared contracts define types used across project boundaries.
+## Technology & Engineering Highlights
+
+AreoLog uses a pragmatic polyglot architecture: `.NET 10` for multi-tenant business domain logic, authorization, and identity, paired with `Rust` for lightweight native desktop delivery and Zero-Trust encrypted local backups.
+
+- **Core Platform (Implemented):** C# / .NET 10, ASP.NET Core Web API, ASP.NET Core Identity, OpenIddict (OpenID Connect + PKCE), Blazor Web App, Blazor WebAssembly PWA, PostgreSQL 16, Entity Framework Core.
+- **Native Desktop & Backup Layer (Implemented):** Rust + Tauri v2 cross-platform Management app (Windows, macOS, Linux) and pure-Rust Zero-Trust encrypted backup engine (`rustls`, `x25519-dalek`, `argon2`, `aes-gcm`, zero OpenSSL dependency).
+- **Real-Time Telemetry (In Roadmap):** Rust telemetry ingestion worker for live ADS-B / FLARM aircraft tracking.
+- **Security & Reliability Focus:** Strict multi-tenant data isolation, Zero-Data-Access platform control plane, concurrency conflict protection, strict Content Security Policy (zero inline scripts/styles), and cryptographic WebAuthn verification.
 
 ```mermaid
 flowchart LR
-    Staff["School staff"] --> Management["Management<br/>Blazor Web App"]
-    Users["Students, instructors and pilots"] --> Portal["Portal<br/>Blazor WebAssembly"]
-    Management --> API["ASP.NET Core API<br/>Identity and OpenIddict"]
-    Portal --> API
-    API --> DB[("PostgreSQL")]
-```
-
-## What comes next
-
-The next development stage focuses on roles, permissions, and stronger organization-level data isolation. Later stages are intended to introduce school management, aircraft and fleet operations, booking and scheduling, pilot and instructor workflows, training records, and finance.
-
-These capabilities are part of the product direction, not claims of completed functionality. Priorities may change as the project develops.
-
-## Verification
-
-The identity and organization stage was verified locally with browser checks and automated tests. A full local test run with PostgreSQL and the test email service enabled reported **27 passed, 0 failed, and 0 skipped**. These are historical development results, not a guarantee of production readiness.
-
-## About this repository
-
-This showcase is intended to present the project's purpose, technology, and progress. It does not contain the private application source code or a publicly runnable release.
+    Staff["School Staff"] --> Management["Management<br/>Rust / Tauri v2 Desktop & Web"]
+    Pilots["Students, Pilots,<br/>Instructors & Owners"] --> Portal["Flight Portal<br/>Installable Mobile PWA"]
+    Management -->|"HTTPS / OIDC"| Core["Core API & Identity<br/>(.NET 10)"]
+    Portal -->|"HTTPS / OIDC"| Core
+    Core --> DB[("PostgreSQL 16")]
+    Management -->|"X25519 + AES-256-GCM"| LocalBackup[("School Local Encrypted Vault")]
+    Telemetry["Planned: Rust Telemetry<br/>(ADS-B / FLARM)"] -.-> Core
